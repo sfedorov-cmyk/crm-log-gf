@@ -881,11 +881,11 @@ async function renderInfo(){
         <th style="background:#f2f2f7;padding:8px 10px;text-align:left;font-size:11px;color:var(--muted);font-weight:600;border-bottom:1px solid var(--border);text-transform:uppercase">Условия / Пожелание</th>
       </tr></thead>
       <tbody>${d.request_msk.rows.map((r,i)=>`<tr style="background:${r.status==='берём'?'#f0fdf4':'#fff5f5'}">
-        ${editableCell('request_msk',i,'name',r.name,'font-weight:500')}
+        ${editableCell('request_msk',i,'brigadir',r.brigadir||r.name,'font-weight:500')}
         <td style="padding:7px 10px;border-bottom:1px solid var(--border);font-weight:600;color:var(--accent-dark)">${r.okrug}</td>
         <td style="padding:7px 10px;border-bottom:1px solid var(--border);text-align:center">${countSpinner('request_msk',i,r.count)}${needMark(r)}</td>
         <td style="padding:7px 10px;border-bottom:1px solid var(--border);text-align:center">${statusToggle('request_msk',i,r.status)}</td>
-        ${editableCell('request_msk',i,'conditions',r.conditions,'min-width:200px;font-size:12px')}
+        ${editableCell('request_msk',i,'wish',r.wish||r.conditions,'min-width:200px;font-size:12px')}
       </tr>`).join('')}</tbody>
     </table></div>
   </div>
@@ -3521,7 +3521,7 @@ async function syncHHResponses(btn, silent=false){
     // 1. Получаем все активные вакансии
     
     // Фиксированный список вакансий
-    const VACANCY_IDS=['136362321','136362427','136682498','137040383','137040724','137041021','137921764','137922152'];
+    const VACANCY_IDS=['136362321','136362427','136682498','137040383','137040724','137041021','137921764','137922152','140201550','140201620','140011726'];
     const vacancies=VACANCY_IDS.map(id=>({id}));
     
     log.textContent=`📋 Найдено вакансий: ${vacancies.length}`;
@@ -3704,9 +3704,9 @@ async function markAllExistingAsLoaded(btn){
   }
   if(!confirm('Система запомнит все текущие отклики на HH как уже обработанные.\nПосле этого будут загружаться только НОВЫЕ отклики.\n\nПродолжить?'))return;
 
-  if(!silent){btn.disabled=true;btn.textContent='⏳ Загружаю...';}
+  btn.disabled=true;btn.textContent='⏳ Загружаю...';
   const log=document.getElementById('hh-sync-log')||{textContent:'',innerHTML:''};
-  
+
 
   let settings=await getHHSettings();
   if(!settings.access_token){log.textContent='❌ Нет токена — авторизуйся сначала';btn.disabled=false;btn.textContent='📌 Пометить все текущие как загруженные';return;}
@@ -3724,7 +3724,7 @@ async function markAllExistingAsLoaded(btn){
   try {
     // Получаем все активные вакансии
     // Фиксированный список вакансий
-    const VACANCY_IDS=['136362321','136362427','136682498','137040383','137040724','137041021','137921764','137922152'];
+    const VACANCY_IDS=['136362321','136362427','136682498','137040383','137040724','137041021','137921764','137922152','140201550','140201620','140011726'];
     const vacancies=VACANCY_IDS.map(id=>({id}));
     
 
@@ -3734,7 +3734,7 @@ async function markAllExistingAsLoaded(btn){
 
     // Для каждой вакансии получаем отклики и помечаем без распределения
     for(const vac of vacancies){
-      log.textContent=`🔍 Обрабатываю вакансию: ${vac.name}...`;
+      log.textContent=`🔍 Обрабатываю вакансию: ${vac.id}...`;
       // Пробуем разные endpoints
       let negotiations=[];
       try{
