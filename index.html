@@ -836,7 +836,7 @@ async function renderInfo(){
   iw.innerHTML='<div style="padding:40px;text-align:center;color:var(--muted)">Загрузка...</div>';
   await loadInfoData();
   const d=getInfoData();
-  const canEditInfo = isAdmin || (CU && ['ya.fedorova@growfood.pro','stepakova@growfood.pro','a.yakovleva@growfood.pro'].includes(CU.email));
+  const canEditInfo = !!CU; // править «Инфо» может любой вошедший менеджер
 
   function secHeader(icon,title,key){return`<div class="info-section-header"><div style="display:flex;align-items:center;gap:8px"><span style="font-size:18px">${icon}</span><span class="info-section-title">${title}</span></div>${d[key].updated?`<span class="info-updated">обновлено: ${d[key].updated}</span>`:''}</div>`;}
   function statusToggle(key,idx,cur){if(canEditInfo)return`<button data-status-key="${key}-${idx}" onclick="toggleStatus('${key}',${idx})" style="background:${cur==='берём'?'#dcfce7':'#fee2e2'};color:${cur==='берём'?'#15803d':'#b91c1c'};border:none;border-radius:20px;padding:3px 10px;font-size:11px;font-weight:600;cursor:pointer;font-family:inherit;touch-action:manipulation">${cur}</button>`;return`<span style="background:${cur==='берём'?'#dcfce7':'#fee2e2'};color:${cur==='берём'?'#15803d':'#b91c1c'};padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600">${cur}</span>`;}
