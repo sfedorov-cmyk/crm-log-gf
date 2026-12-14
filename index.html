@@ -2768,7 +2768,7 @@ async function renderResponses(){
                 const rowBg=done?'#dcfce7':(i%2?'var(--bg)':'var(--surface)');
                 return `<tr style="border-top:1px solid var(--border);font-size:13px;background:${rowBg}">
                   <td style="padding:8px 12px;color:${done?'#15803d':'var(--muted)'};font-size:12px;white-space:nowrap">${d?d.toLocaleDateString('ru')+' '+d.toTimeString().slice(0,5):'—'}</td>
-                  <td style="padding:8px 12px;color:${done?'#15803d':'var(--text)'};font-weight:500">${done?'✅ ':''}${r.fio||'—'}</td>
+                  <td title="${(r.fio||'').replace(/"/g,'&quot;').replace(/</g,'&lt;')}" style="padding:8px 12px;color:${done?'#15803d':'var(--text)'};font-weight:500;max-width:320px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${done?'✅ ':''}${(r.fio||'—').length>50?(r.fio.slice(0,50)+'…'):(r.fio||'—')}</td>
                   <td style="padding:8px 12px;color:var(--text);white-space:nowrap">
                     <span style="cursor:pointer" onclick="copyPhone('${(r.tel||'').replace(/'/g,'')}')" title="Копировать">${r.tel||'—'}</span>
                     ${r.tel&&r.tel!=='—'?`<div style="display:flex;gap:4px;margin-top:4px">
